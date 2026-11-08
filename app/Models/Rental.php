@@ -50,4 +50,9 @@ class Rental extends Model
     {
         return $this->hasMany(Bill::class);
     }
+
+    public function activityLogs()
+    {
+        return $this->morphMany(ActivityLog::class, 'subject');
+    }
 }

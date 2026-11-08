@@ -2,6 +2,7 @@
 
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
@@ -32,7 +33,7 @@ return new class extends Migration
                 'active',
                 'completed',
                 'cancelled',
-            ]);
+            ])->default('active');
 
             $table->text('notes')->nullable();
 
@@ -41,7 +42,55 @@ return new class extends Migration
                 ->restrictOnDelete();
 
             $table->timestamps();
+
+            // Generated columns untuk rental aktif
+            $table->unsignedBigInteger('active_room_id')
+                ->nullable()
+                ->storedAs("CASE WHEN status = 'active' THEN room_id ELSE NULL END");
+
+            $table->unsignedBigInteger('active_tenant_id')
+                ->nullable()
+                ->storedAs("CASE WHEN status = 'active' THEN tenant_id ELSE NULL END");
+
+            // Unique constraints
+            $table->unique('active_room_id', 'rentals_active_room_unique');
+            $table->unique('active_tenant_id', 'rentals_active_tenant_unique');
+
+            // Composite indexes
+            $table->index(['tenant_id', 'status'], 'rentals_tenant_status_idx');
+            $table->index(['room_id', 'status'], 'rentals_room_status_idx');
+            $table->index(['status', 'end_date'], 'rentals_status_end_idx');
         });
+
+        DB::statement('
+            ALTER TABLE rentals
+            ADD CONSTRAINT chk_rentals_price
+            CHECK (price >= 0)
+        ');
+
+        DB::statement('
+            ALTER TABLE rentals
+            ADD CONSTRAINT chk_rentals_dates
+            CHECK (end_date > start_date)
+        ');
+
+        DB::statement('
+            ALTER TABLE rentals
+            ADD CONSTRAINT chk_rentals_actual_end
+            CHECK (
+                actual_end_date IS NULL
+                OR actual_end_date >= start_date
+            )
+        ');
+
+        DB::statement("
+            ALTER TABLE rentals
+            ADD CONSTRAINT chk_rentals_completed
+            CHECK (
+                status <> 'completed'
+                OR actual_end_date IS NOT NULL
+            )
+        ");
     }
 
     /**

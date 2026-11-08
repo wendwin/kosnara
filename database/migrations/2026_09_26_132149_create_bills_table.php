@@ -2,6 +2,7 @@
 
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
@@ -18,7 +19,8 @@ return new class extends Migration
                 ->constrained('rentals')
                 ->restrictOnDelete();
 
-            $table->date('billing_period');
+            $table->date('period_start');
+            $table->date('period_end');
             $table->date('due_date');
 
             $table->decimal('amount', 12, 2);
@@ -29,12 +31,40 @@ return new class extends Migration
                 'partial',
                 'paid',
                 'overdue',
-            ]);
+            ])->default('unpaid');
 
             $table->timestamps();
 
-            $table->unique(['rental_id', 'billing_period']);
+            // Unique constraint
+            $table->unique(
+                ['rental_id', 'period_start'],
+                'bills_rental_period_unique'
+            );
+
+            // Composite index
+            $table->index(
+                ['status', 'due_date'],
+                'bills_status_due_idx'
+            );
         });
+
+        DB::statement('
+            ALTER TABLE bills
+            ADD CONSTRAINT chk_bills_amount
+            CHECK (amount > 0)
+        ');
+
+        DB::statement('
+            ALTER TABLE bills
+            ADD CONSTRAINT chk_bills_late_fee
+            CHECK (late_fee >= 0)
+        ');
+
+        DB::statement('
+            ALTER TABLE bills
+            ADD CONSTRAINT chk_bills_period
+            CHECK (period_end > period_start)
+        ');
     }
 
     /**

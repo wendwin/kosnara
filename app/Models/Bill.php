@@ -11,7 +11,8 @@ class Bill extends Model
 
     protected $fillable = [
         'rental_id',
-        'billing_period',
+        'period_start',
+        'period_end',
         'due_date',
         'amount',
         'late_fee',
@@ -21,7 +22,8 @@ class Bill extends Model
     protected function casts(): array
     {
         return [
-            'billing_period' => 'date',
+            'period_start' => 'date',
+            'period_end' => 'date',
             'due_date' => 'date',
             'amount' => 'decimal:2',
             'late_fee' => 'decimal:2',
@@ -36,5 +38,10 @@ class Bill extends Model
     public function payments()
     {
         return $this->hasMany(Payment::class);
+    }
+
+    public function activityLogs()
+    {
+        return $this->morphMany(ActivityLog::class, 'subject');
     }
 }

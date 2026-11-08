@@ -18,4 +18,9 @@ class RoomType extends Model
     {
         return $this->hasMany(Room::class);
     }
+
+    public function activityLogs()
+    {
+        return $this->morphMany(ActivityLog::class, 'subject');
+    }
 }
