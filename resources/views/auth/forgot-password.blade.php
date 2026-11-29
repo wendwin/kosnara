@@ -1,6 +1,6 @@
 @extends('layouts.auth')
 
-@section('title', 'Lupa Kata Sandi|Kosnara')
+@section('title', 'Lupa Kata Sandi | Kosnara')
 
 @section('auth-content')
     <h1 class="text-3xl font-semibold text-gray-900 dark:text-white">Lupa kata sandi</h1>

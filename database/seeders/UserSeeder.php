@@ -15,20 +15,20 @@ class UserSeeder extends Seeder
         $penghuni = Role::where('name', 'penghuni')->first();
 
         User::factory()->create([
-            'name' => 'Owner Kostify',
-            'email' => 'owner@kostify.test',
+            'name' => 'Owner',
+            'email' => 'owner@kosnara.test',
             'role_id' => $owner->id,
         ]);
 
         User::factory()->create([
-            'name' => 'Admin Kostify',
-            'email' => 'admin@kostify.test',
+            'name' => 'Admin',
+            'email' => 'admin@kosnara.test',
             'role_id' => $admin->id,
         ]);
 
         User::factory()->create([
             'name' => 'Penghuni Test',
-            'email' => 'penghuni@kostify.test',
+            'email' => 'penghuni@kosnara.test',
             'role_id' => $penghuni->id,
         ]);
     }

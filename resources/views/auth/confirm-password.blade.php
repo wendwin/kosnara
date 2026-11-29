@@ -1,6 +1,6 @@
 @extends('layouts.auth')
 
-@section('title', 'Konfirmasi Kata Sandi|Kosnara')
+@section('title', 'Konfirmasi Kata Sandi | Kosnara')
 
 @section('auth-content')
     <h1 class="text-3xl font-semibold text-gray-900 dark:text-white">Konfirmasi Kata Sandi</h1>

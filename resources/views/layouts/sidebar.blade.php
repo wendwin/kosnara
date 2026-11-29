@@ -187,6 +187,21 @@
                                                 @endforeach
                                             </ul>
                                         </div>
+                                    @elseif (($item['action'] ?? null) === 'logout')
+                                        <form method="POST" action="{{ route('logout') }}">
+                                            @csrf
+                                            <button type="submit" aria-label="Logout"
+                                                class="menu-item menu-item-inactive group w-full"
+                                                :class="(!$store.sidebar.isExpanded && !$store.sidebar.isHovered && !$store
+                                                    .sidebar.isMobileOpen) ? 'xl:justify-center' : 'xl:justify-start'">
+                                                <span class="menu-item-icon-inactive">
+                                                    {!! MenuHelper::getIconSvg($item['icon']) !!}
+                                                </span>
+                                                <span
+                                                    x-show="$store.sidebar.isExpanded || $store.sidebar.isHovered || $store.sidebar.isMobileOpen"
+                                                    class="menu-item-text">{{ __($item['name']) }}</span>
+                                            </button>
+                                        </form>
                                     @else
                                         <!-- Simple Menu Item -->
                                         <a href="{{ $item['path'] }}" class="menu-item group"

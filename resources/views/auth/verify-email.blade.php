@@ -1,6 +1,6 @@
 @extends('layouts.auth')
 
-@section('title', 'Verifikasi Email|Kosnara')
+@section('title', 'Verifikasi Email | Kosnara')
 
 @section('auth-content')
     <h1 class="text-3xl font-semibold text-gray-900 dark:text-white">Verifikasi Email</h1>

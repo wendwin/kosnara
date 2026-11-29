@@ -1,6 +1,6 @@
 @extends('layouts.auth')
 
-@section('title', 'Reset Kata Sandi|Kosnara')
+@section('title', 'Reset Kata Sandi | Kosnara')
 
 @section('auth-content')
     <h1 class="text-3xl font-semibold text-gray-900 dark:text-white">Reset Kata Sandi</h1>

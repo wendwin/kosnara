@@ -1,6 +1,6 @@
 @extends('layouts.auth')
 
-@section('title', 'Masuk|Kosnara')
+@section('title', 'Masuk | Kosnara')
 
 @section('auth-content')
     <h1 class="text-3xl font-semibold text-gray-900 dark:text-white">Masuk ke akun Anda</h1>
