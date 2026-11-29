@@ -59,14 +59,15 @@
     <div class="pt-8 pb-7 flex items-center gap-2"
         :class="(!$store.sidebar.isExpanded && !$store.sidebar.isHovered && !$store.sidebar.isMobileOpen) ? 'justify-center' :
         'justify-between'">
-        <a href="/">
-            <div class="hidden [.sidebar-expanded_&]:block">
-                <img class="dark:hidden" src="/images/logo/logo.svg" alt="Logo" width="150" height="40" />
-                <img class="hidden dark:block" src="/images/logo/logo-dark.svg" alt="Logo" width="150"
-                    height="40" />
-            </div>
-            <img class="block [.sidebar-expanded_&]:hidden" src="/images/logo/logo-icon.svg" alt="Logo"
-                width="32" height="32" />
+        <a href="/" aria-label="Kosnara" class="flex min-w-0 items-center gap-3">
+            <img src="{{ asset('images/logo/logo.png') }}" alt=""
+                class="h-10 w-10 shrink-0 object-contain dark:hidden">
+            <img src="{{ asset('images/logo/logo-dark.png') }}" alt=""
+                class="hidden h-10 w-10 shrink-0 object-contain dark:block">
+            <span class="hidden [.sidebar-expanded_&]:block">
+                <span class="block text-lg leading-tight font-bold text-[#082449] dark:text-white">Kosnara</span>
+                <span class="block text-xs font-medium text-gray-600 dark:text-gray-300">Sistem Manajemen Kos</span>
+            </span>
         </a>
     </div>
 
