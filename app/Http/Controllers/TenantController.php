@@ -2,12 +2,12 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Tenant;
 use App\Models\Role;
+use App\Models\Tenant;
 use App\Models\User;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
-use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 
 class TenantController extends Controller
@@ -44,7 +44,7 @@ class TenantController extends Controller
 
             'nik' => ['required', 'string', 'max:16', 'unique:tenants,nik'],
             'phone' => ['required', 'string', 'max:15'],
-            'gender' => ['required', 'string', 'max:20'],
+            'gender' => ['required', 'in:male,female'],
             'birth_place' => ['required', 'string', 'max:255'],
             'birth_date' => ['required', 'date'],
             'address' => ['required', 'string'],
@@ -128,17 +128,17 @@ class TenantController extends Controller
                 'required',
                 'email',
                 'max:255',
-                'unique:users,email,' . $tenant->user_id,
+                'unique:users,email,'.$tenant->user_id,
             ],
 
             'nik' => [
                 'required',
                 'string',
                 'max:20',
-                'unique:tenants,nik,' . $tenant->id,
+                'unique:tenants,nik,'.$tenant->id,
             ],
             'phone' => ['required', 'string', 'max:20'],
-            'gender' => ['required', 'string', 'max:20'],
+            'gender' => ['required', 'in:male,female'],
             'birth_place' => ['required', 'string', 'max:255'],
             'birth_date' => ['required', 'date'],
             'address' => ['required', 'string'],

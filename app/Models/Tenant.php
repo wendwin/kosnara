@@ -45,4 +45,9 @@ class Tenant extends Model
     {
         return $this->hasMany(Maintenance::class);
     }
+
+    public function activityLogs()
+    {
+        return $this->morphMany(ActivityLog::class, 'subject');
+    }
 }

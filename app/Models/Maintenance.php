@@ -44,4 +44,9 @@ class Maintenance extends Model
     {
         return $this->hasMany(Expense::class);
     }
+
+    public function activityLogs()
+    {
+        return $this->morphMany(ActivityLog::class, 'subject');
+    }
 }

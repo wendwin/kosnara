@@ -4,6 +4,8 @@
 
 @extends('layouts.app')
 
+@section('title', 'Edit Penghuni | Kosnara')
+
 @section('content')
     <div class="mx-auto max-w-7xl">
 
@@ -163,11 +165,11 @@
                                 bg-white text-gray-800 dark:bg-gray-900 dark:text-white/90">
                                 <option value="">Pilih jenis kelamin</option>
 
-                                <option value="Laki-laki" @selected(old('gender', $tenant->gender) === 'Laki-laki')>
+                                <option value="male" @selected(old('gender', $tenant->gender) === 'male')>
                                     Laki-laki
                                 </option>
 
-                                <option value="Perempuan" @selected(old('gender', $tenant->gender) === 'Perempuan')>
+                                <option value="female" @selected(old('gender', $tenant->gender) === 'female')>
                                     Perempuan
                                 </option>
                             </select>

@@ -4,6 +4,8 @@
 
 @extends('layouts.app')
 
+@section('title', 'Detail Penghuni | Kosnara')
+
 @section('content')
     <div class="mx-auto max-w-7xl">
 
@@ -97,7 +99,7 @@
                         </p>
 
                         <p class="mt-1 font-medium text-gray-800 dark:text-white/90">
-                            {{ $tenant->gender }}
+                            {{ ['male' => 'Laki-laki', 'female' => 'Perempuan'][$tenant->gender] ?? $tenant->gender }}
                         </p>
                     </div>
 

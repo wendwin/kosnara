@@ -1,5 +1,7 @@
 @extends('layouts.app')
 
+@section('title', 'Tipe Kamar | Kosnara')
+
 @section('content')
     <div class="mx-auto max-w-screen-7xl" x-data="{
         confirmModal: false,

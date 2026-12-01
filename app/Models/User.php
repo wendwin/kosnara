@@ -44,7 +44,12 @@ class User extends Authenticatable
         return $this->hasMany(Rental::class, 'created_by');
     }
 
-    public function payments()
+    public function submittedPayments()
+    {
+        return $this->hasMany(Payment::class, 'submitted_by');
+    }
+
+    public function verifiedPayments()
     {
         return $this->hasMany(Payment::class, 'verified_by');
     }
@@ -52,5 +57,15 @@ class User extends Authenticatable
     public function expenses()
     {
         return $this->hasMany(Expense::class, 'created_by');
+    }
+
+    public function activityLogs()
+    {
+        return $this->morphMany(ActivityLog::class, 'subject');
+    }
+
+    public function performedActivities()
+    {
+        return $this->hasMany(ActivityLog::class, 'user_id');
     }
 }

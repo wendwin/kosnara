@@ -11,6 +11,7 @@ class Payment extends Model
 
     protected $fillable = [
         'bill_id',
+        'submitted_by',
         'amount',
         'payment_date',
         'payment_method',
@@ -34,6 +35,11 @@ class Payment extends Model
     public function bill()
     {
         return $this->belongsTo(Bill::class);
+    }
+
+    public function submitter()
+    {
+        return $this->belongsTo(User::class, 'submitted_by');
     }
 
     public function verifier()
